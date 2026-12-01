@@ -1,14 +1,20 @@
 package src
 
 import (
+	"fmt"
+	"log"
 	"os"
+	"strconv"
 	"strings"
 )
+
+var RemovedStrings = []string{}
 
 var Prefixses = []string{
 	"settag",
 	"rep",
 	"open",
+	"remove",
 }
 
 var EndSuffix = "end"
@@ -17,11 +23,35 @@ var SwitchFunc = map[string]func(){
 	"reverse": func() {
 		CurrentText = ReverseString(CurrentText)
 	},
+
+	"back": func() {
+		if len(RemovedStrings) >= 1 {
+			CurrentText += RemovedStrings[len(RemovedStrings)-1]
+		}
+	},
+
 	"hex":     func() { IsHexMode = true },
 	"hexend":  func() { IsHexMode = false },
 	"html":    func() { IsHTMLMode = true },
 	"htmlend": func() { IsHTMLMode = false },
 	"quit":    func() { IsRunning = false },
+	"save": func() {
+		fmt.Println(CurrentText)
+		f, err := os.OpenFile(Filename, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0644)
+		if err != nil {
+			log.Fatalln("open error:", err)
+		}
+
+		if _, err := f.WriteString(CurrentText); err != nil {
+			log.Fatalln("write error:", err)
+		}
+
+		if err := f.Close(); err != nil {
+			log.Fatalln("close error:", err)
+		}
+
+		IsRunning = false
+	},
 
 	"select":    func() { IsSelectedBinary = true },
 	"selectend": func() { IsSelectedBinary = false },
@@ -99,6 +129,21 @@ func ReadText(v string) bool {
 					return false
 				}
 				UseOpinion(string(script))
+				return true
+
+			case "remove":
+				n, err := strconv.Atoi(code)
+
+				if err != nil {
+					return true
+				} else {
+					if n > len(CurrentText) {
+						CurrentText = ""
+					} else {
+						CurrentText = CurrentText[:len(CurrentText)-(n)]
+						RemovedStrings = append(RemovedStrings, CurrentText[len(CurrentText)-(n):])
+					}
+				}
 				return true
 			default:
 				CurrentText += v
