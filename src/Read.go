@@ -130,6 +130,7 @@ func ReadText(v string) bool {
 				if len(SelectedString) > 0 {
 					CurrentText = strings.ReplaceAll(CurrentText, SelectedString, code)
 				}
+				SelectedString = ""
 				return true
 			case "open":
 				//this open special tgs script(tgs means "text generator script"), this tgs script is your input
