@@ -11,17 +11,25 @@ import (
 var RemovedStrings = []string{}
 
 var Prefixses = []string{
-	"settag",
 	"rep",
 	"open",
 	"remove",
+	"select",
+	"replace",
 }
 
 var EndSuffix = "end"
 
 var SwitchFunc = map[string]func(){
+
 	"reverse": func() {
 		CurrentText = ReverseString(CurrentText)
+	},
+
+	"delete": func() {
+		if len(SelectedString) > 0 {
+			CurrentText = strings.ReplaceAll(CurrentText, SelectedString, "")
+		}
 	},
 
 	"back": func() {
@@ -30,11 +38,7 @@ var SwitchFunc = map[string]func(){
 		}
 	},
 
-	"hex":     func() { IsHexMode = true },
-	"hexend":  func() { IsHexMode = false },
-	"html":    func() { IsHTMLMode = true },
-	"htmlend": func() { IsHTMLMode = false },
-	"quit":    func() { IsRunning = false },
+	"quit": func() { IsRunning = false },
 	"save": func() {
 		fmt.Println(CurrentText)
 		f, err := os.OpenFile(Filename, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0644)
@@ -52,9 +56,6 @@ var SwitchFunc = map[string]func(){
 
 		IsRunning = false
 	},
-
-	"select":    func() { IsSelectedBinary = true },
-	"selectend": func() { IsSelectedBinary = false },
 }
 
 // var PrefixsesFunc = map[string]func(v string){
@@ -117,9 +118,17 @@ func ReadText(v string) bool {
 		hasPrefix, code := CheckPrefix(v, prefix)
 		if hasPrefix {
 			switch prefix {
+			case "select":
+				SelectedString = code
+				return true
 			case "rep":
 				for i := 0; i < 10; i++ {
 					DoOpinion(code)
+				}
+				return true
+			case "replace":
+				if len(SelectedString) > 0 {
+					CurrentText = strings.ReplaceAll(CurrentText, SelectedString, code)
 				}
 				return true
 			case "open":
