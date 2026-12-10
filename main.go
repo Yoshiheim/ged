@@ -19,9 +19,6 @@ func GEDInit() {
 	if err != nil {
 		log.Fatalln(err)
 	}
-	if err != nil {
-		log.Fatalln(err)
-	}
 	src.CurrentText = string(f)
 	for src.IsRunning {
 		src.PrintItAndSaveFile()
