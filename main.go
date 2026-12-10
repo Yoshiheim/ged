@@ -1,6 +1,7 @@
 package main
 
 import (
+	"flag"
 	"ged/src"
 	"log"
 	"os"
@@ -9,20 +10,27 @@ import (
 const Offset = 25
 
 func GEDInit() {
-	// cursor := 2
-	if len(os.Args) >= 2 {
-		src.Filename = os.Args[1]
-	} else {
-		src.Filename = "index.txt"
-	}
+	Path := flag.String("path", ".", "Path of a file")
+	Command := flag.String("command", "", "Is a commandss")
+	IsEditorMode := flag.String("editor_mode", "no", "Need do you want open this app as editor")
+	flag.Parse()
+
+	src.Filename = *Path
 	f, err := os.ReadFile(src.Filename)
 	if err != nil {
 		log.Fatalln(err)
 	}
+
 	src.CurrentText = string(f)
-	for src.IsRunning {
+
+	if len(*Command) > 0 {
+		src.UseOpinion(*Command)
 		src.PrintItAndSaveFile()
-		src.UseOpinion(src.ReadInput())
+	} else if *IsEditorMode == "yes" {
+		for src.IsRunning {
+			src.PrintItAndSaveFile()
+			src.UseOpinion(src.ReadInput())
+		}
 	}
 }
 

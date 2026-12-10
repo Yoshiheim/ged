@@ -1,0 +1,1 @@
+go run . -path=main.go -editor_mode=yes
