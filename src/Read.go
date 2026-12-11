@@ -11,11 +11,11 @@ import (
 var RemovedStrings = []string{}
 
 var Prefixses = []string{
-	"rep",
-	"open",
-	"remove",
-	"select",
-	"replace",
+	"loop",
+	"o",
+	"rm",
+	"s",
+	"repl",
 }
 
 var EndSuffix = "end"
@@ -58,35 +58,6 @@ var SwitchFunc = map[string]func(){
 	},
 }
 
-// var PrefixsesFunc = map[string]func(v string){
-// 	"rep:": func(v string) {
-// 		for i := 0; i < 10; i++ {
-// 			DoOpinion(v[4:])
-// 		}
-// 	},
-// 	"open:": func(v string) {
-// 		//this open special tgs script(tgs means "text generator script"), this tgs script is your input
-// 		script, err := os.ReadFile(v[5:])
-// 		if err != nil {
-// 			return
-// 		}
-// 		UseOpinion(string(script))
-// 	},
-// 	"remove:": func(v string) {
-// 		n, err := strconv.Atoi(v[7:])
-// 		fmt.Println(v[7:])
-// 		if err != nil {
-// 			return
-// 		} else {
-// 			if n > len(CurrentText) {
-// 				CurrentText = ""
-// 			} else {
-// 				CurrentText = CurrentText[:len(CurrentText)-(n)]
-// 			}
-// 		}
-// 	},
-// }
-
 func ReverseString(s string) string {
 	c := ""
 	for s != "" {
@@ -118,30 +89,30 @@ func ReadText(v string) bool {
 		hasPrefix, code := CheckPrefix(v, prefix)
 		if hasPrefix {
 			switch prefix {
-			case "select":
+			case "s":
 				SelectedString = code
 				return true
-			case "rep":
+			case "loop":
 				for i := 0; i < 10; i++ {
 					DoOpinion(code)
 				}
 				return true
-			case "replace":
+			case "repl":
 				if len(SelectedString) > 0 {
 					CurrentText = strings.ReplaceAll(CurrentText, SelectedString, code)
 				}
 				SelectedString = ""
 				return true
-			case "open":
+			case "o":
 				//this open special tgs script(tgs means "text generator script"), this tgs script is your input
-				script, err := os.ReadFile(v[5:])
+				script, err := os.ReadFile(code)
 				if err != nil {
 					return false
 				}
 				UseOpinion(string(script))
 				return true
 
-			case "remove":
+			case "rm":
 				n, err := strconv.Atoi(code)
 
 				if err != nil {

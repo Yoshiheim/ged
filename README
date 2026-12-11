@@ -1,30 +1,37 @@
 GED - Golang ed.
 its a like ed but in go.
-i just made it why not.
 
 For compile source code just use "go build ." and after run by "./ged" command.
 
 -- EXAMPLES FOR INPUT OF THE EDITOR -- 
 Input:
-binary|html|hello world|html|binary
+loop:repeated\n
 
 Output:
-\x3c\x68\x31\x3e\x68\x68|\x6c\x6c\x6f\x20\x77\x6f\x72\x6c\x64\x3c\x2f\x68\x31\x3e
-
+repeated
+repeated
+repeated
+repeated
+repeated
+repeated
+repeated
+repeated
+repeated
 
 -- EXAMPLES OF KEYWORDS -- 
+A '|' char use multiple commands at once line.
 
-binary: set binary mode, will convert text to binary
+rm: removes chars of a file
 
-html: set html mode, will convert text to html
+loop: repeat commands.
 
-write: write current text to file
+s: select strings
 
+repl: replace selected strings(by s:[STRING] command)
+
+save: save changes of a file.
 quit: quit the program
 
-remove <NUMBER>: removes last symbols in the text.
 
-and a '|' is used to separate commands, so you can use multiple commands at once.
-
-if you use tags such as "html" and "binary" again, its turn off text convert, so "html|hello|html|hello" will write "<h1>hello</h1>hello".
-this input knows as TGS - Text Generator Script, its "micro language" like regex but regex is for parsing, but this is for generate text.
+Input of this program[GED] also knows as TGS - Text Generator Script, its "micro language" like regex but regex is for parsing, but this is for generate text.
+examples of TGS scritps contains in ./tgs/ directory, there has d.tgs file, for run it, you should use command "o:tgs/d.tgs", after it works instand ususal input.

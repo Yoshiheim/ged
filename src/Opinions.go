@@ -7,7 +7,7 @@ import (
 func UseOpinion(s string) {
 	op := strings.Split(s, "|")
 	for _, v := range op {
-		DoOpinion(strings.ReplaceAll(v, "\n", ""))
+		DoOpinion(strings.ReplaceAll(v, "\\n", "\n"))
 	}
 }
 
