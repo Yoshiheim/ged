@@ -1,21 +1,15 @@
 package main
 
 import (
-	"flag"
 	"ged/src"
 	"log"
 	"os"
 )
 
-const Offset = 25
-
 func GEDInit() {
-	Path := flag.String("path", ".", "Path of a file")
-	Command := flag.String("command", "", "Is a commandss")
-	IsEditorMode := flag.String("editor_mode", "no", "Need do you want open this app as editor")
-	flag.Parse()
+	src.ReadFlags()
 
-	src.Filename = *Path
+	src.Filename = *src.Path
 	f, err := os.ReadFile(src.Filename)
 	if err != nil {
 		log.Fatalln(err)
@@ -23,13 +17,20 @@ func GEDInit() {
 
 	src.CurrentText = string(f)
 
-	if len(*Command) > 0 {
-		src.UseOpinion(*Command)
+	if len(*src.Command) > 0 {
+		src.UseOpinion(*src.Command)
 		src.PrintItAndSaveFile()
-	} else if *IsEditorMode == "yes" {
+	} else if *src.IsEditorMode == "yes" && *src.IsBigStringMode == "yes" {
+		for src.IsRunning {
+			src.PrintBigStrings()
+			st := src.ReadInput()
+			src.UseOpinion(st)
+		}
+	} else if *src.IsEditorMode == "yes" {
 		for src.IsRunning {
 			src.PrintItAndSaveFile()
-			src.UseOpinion(src.ReadInput())
+			st := src.ReadInput()
+			src.UseOpinion(st)
 		}
 	}
 }

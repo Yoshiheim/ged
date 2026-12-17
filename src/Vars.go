@@ -11,6 +11,7 @@ var (
 
 	SelectedString = ""
 
+	Offset      = 4
 	CurrentText = ""
 
 	Sure = false

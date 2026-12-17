@@ -1,1 +1,1 @@
-go run . -path=main.go -editor_mode=yes
+go run . -path=main.go -editor_mode=yes -big_string_mode=no

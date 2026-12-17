@@ -5,7 +5,7 @@ For compile source code just use "go build ." and after run by "./ged" command.
 
 -- EXAMPLES FOR INPUT OF THE EDITOR -- 
 Input:
-loop:repeated\n
+rep:repeated\n
 
 Output:
 repeated
@@ -19,7 +19,7 @@ repeated
 repeated
 
 -- EXAMPLES OF KEYWORDS -- 
-A '|' char use multiple commands at once line.
+A '|' char use multiple commands at once line   .
 
 rm: removes chars of a file
 
@@ -33,5 +33,5 @@ save: save changes of a file.
 quit: quit the program
 
 
-Input of this program[GED] also knows as TGS - Text Generator Script, its "micro language" like regex but regex is for parsing, but this is for generate text.
+Input of this program(GED) also knows as TGS - Text Generator Script, its "micro language" like regex but regex is for parsing, but this is for generate text.
 examples of TGS scritps contains in ./tgs/ directory, there has d.tgs file, for run it, you should use command "o:tgs/d.tgs", after it works instand ususal input.

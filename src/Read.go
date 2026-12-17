@@ -11,14 +11,12 @@ import (
 var RemovedStrings = []string{}
 
 var Prefixses = []string{
-	"loop",
 	"o",
+	"rep",
 	"rm",
 	"s",
 	"repl",
 }
-
-var EndSuffix = "end"
 
 var SwitchFunc = map[string]func(){
 
@@ -36,6 +34,19 @@ var SwitchFunc = map[string]func(){
 		if len(RemovedStrings) >= 1 {
 			CurrentText += RemovedStrings[len(RemovedStrings)-1]
 		}
+	},
+	"sizemore": func() {
+		if Offset > 20 {
+			Offset = 20
+		}
+		Offset++
+	},
+
+	"sizeless": func() {
+		if Offset <= 2 {
+			Offset = 2
+		}
+		Offset--
 	},
 
 	"quit": func() { IsRunning = false },
@@ -81,6 +92,7 @@ func ReadText(v string) bool {
 		f()
 		return true
 	}
+	// fmt.Println(DoubleCommand(v))
 	for _, prefix := range Prefixses {
 		// REMEBER:
 		// var wtih name code: text after prefix.
@@ -92,7 +104,7 @@ func ReadText(v string) bool {
 			case "s":
 				SelectedString = code
 				return true
-			case "loop":
+			case "rep":
 				for i := 0; i < 10; i++ {
 					DoOpinion(code)
 				}
@@ -129,14 +141,6 @@ func ReadText(v string) bool {
 			default:
 				CurrentText += v
 			}
-
-			// if prefix == "rep" {
-			// 	for i := 0; i < 10; i++ {
-			// 		DoOpinion(code)
-			// 	}
-			// } else {
-			// 	CurrentText += v
-			// }
 		}
 	}
 	return false
